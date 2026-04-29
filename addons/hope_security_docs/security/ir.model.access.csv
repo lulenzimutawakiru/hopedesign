@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_security_job_officer,security.job officer,model_security_job,hope_security_docs.group_security_officer,1,0,1,0
+access_security_job_manager,security.job manager,model_security_job,hope_security_docs.group_security_manager,1,1,1,1
+access_security_stage_manager,security.stage manager,model_security_approval_stage,hope_security_docs.group_security_manager,1,1,1,1
+access_security_serial_officer,security.serial officer,model_security_serial_range,hope_security_docs.group_security_officer,1,1,1,0
+access_security_audit_officer,security.audit officer,model_security_audit_event,hope_security_docs.group_security_officer,1,0,0,0

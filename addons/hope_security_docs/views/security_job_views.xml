@@ -1,0 +1,80 @@
+<odoo>
+    <record id="view_security_job_tree" model="ir.ui.view">
+        <field name="name">security.job.tree</field>
+        <field name="model">security.job</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="product_id"/>
+                <field name="quantity"/>
+                <field name="stage_id"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_security_job_form" model="ir.ui.view">
+        <field name="name">security.job.form</field>
+        <field name="model">security.job</field>
+        <field name="arch" type="xml">
+            <form string="Security Job">
+                <header>
+                    <button name="action_start" type="object" string="Start" class="oe_highlight" invisible="state != 'draft'"/>
+                    <button name="action_approve" type="object" string="Approve Stage" invisible="state in ('rejected','done')"/>
+                    <button name="action_reject" type="object" string="Reject" class="btn-danger" invisible="state in ('rejected','done')"/>
+                    <button name="action_dispatch" type="object" string="Dispatch" class="oe_highlight" invisible="state not in ('approved','done')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,in_progress,approved,done,rejected"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" readonly="1"/>
+                            <field name="partner_id"/>
+                            <field name="sale_order_id"/>
+                            <field name="product_id"/>
+                        </group>
+                        <group>
+                            <field name="quantity"/>
+                            <field name="stage_id"/>
+                            <field name="requires_dispatch_authorization"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Serial Ranges">
+                            <field name="serial_range_ids">
+                                <tree editable="bottom">
+                                    <field name="prefix"/>
+                                    <field name="start_number"/>
+                                    <field name="end_number"/>
+                                    <field name="next_number"/>
+                                    <field name="name" readonly="1"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Audit Log">
+                            <field name="audit_event_ids" readonly="1">
+                                <tree>
+                                    <field name="create_date"/>
+                                    <field name="event_type"/>
+                                    <field name="user_id"/>
+                                    <field name="note"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Notes">
+                            <field name="notes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_security_job" model="ir.actions.act_window">
+        <field name="name">Security Jobs</field>
+        <field name="res_model">security.job</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

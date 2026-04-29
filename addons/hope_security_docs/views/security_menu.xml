@@ -1,0 +1,4 @@
+<odoo>
+    <menuitem id="menu_security_docs_root" name="Security Documents" sequence="10"/>
+    <menuitem id="menu_security_jobs" name="Security Jobs" parent="menu_security_docs_root" action="action_security_job" sequence="10"/>
+</odoo>
