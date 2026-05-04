@@ -1,0 +1,49 @@
+<odoo noupdate="1">
+    <record id="seq_security_job" model="ir.sequence">
+        <field name="name">Security Job</field>
+        <field name="code">security.job</field>
+        <field name="prefix">SJ/%(year)s/</field>
+        <field name="padding">5</field>
+    </record>
+
+    <record id="stage_request" model="security.approval.stage">
+        <field name="name">Production Request</field>
+        <field name="sequence">10</field>
+        <field name="code">request</field>
+    </record>
+    <record id="stage_mgmt" model="security.approval.stage">
+        <field name="name">Management Approval</field>
+        <field name="sequence">20</field>
+        <field name="code">mgmt</field>
+    </record>
+    <record id="stage_security" model="security.approval.stage">
+        <field name="name">Security Officer Approval</field>
+        <field name="sequence">30</field>
+        <field name="code">security</field>
+    </record>
+    <record id="stage_manufacturing" model="security.approval.stage">
+        <field name="name">Manufacturing Authorization</field>
+        <field name="sequence">40</field>
+        <field name="code">manufacturing</field>
+    </record>
+    <record id="stage_quality" model="security.approval.stage">
+        <field name="name">Quality Validation</field>
+        <field name="sequence">50</field>
+        <field name="code">quality</field>
+    </record>
+    <record id="stage_packaging" model="security.approval.stage">
+        <field name="name">Packaging Approval</field>
+        <field name="sequence">60</field>
+        <field name="code">packaging</field>
+    </record>
+    <record id="stage_dispatch" model="security.approval.stage">
+        <field name="name">Dispatch Approval</field>
+        <field name="sequence">70</field>
+        <field name="code">dispatch</field>
+    </record>
+    <record id="stage_customer" model="security.approval.stage">
+        <field name="name">Customer Confirmation</field>
+        <field name="sequence">80</field>
+        <field name="code">customer</field>
+    </record>
+</odoo>
