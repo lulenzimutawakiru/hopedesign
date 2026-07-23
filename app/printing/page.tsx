@@ -1,0 +1,2 @@
+import { AppShell } from '@/components/AppShell';
+export default function Page(){return <AppShell><div className="grid gap-4 md:grid-cols-3"><div className="card"><h3 className="font-semibold">Niimbot B21</h3><p className="text-secure">Online</p></div><div className="card"><h3 className="font-semibold">Queue</h3><p>12,000 labels pending</p></div><div className="card"><h3 className="font-semibold">Retries</h3><p>38 authorized reprints</p></div></div></AppShell>}

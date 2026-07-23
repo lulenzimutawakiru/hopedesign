@@ -1,49 +1,39 @@
-# HOPE DESIGN ERP (Working Odoo 17 Application)
+# Hope SecureTrack
 
-This repository now contains a runnable Odoo 17 stack and a custom enterprise module for HOPE DESIGN security-document production control.
+Enterprise QR authentication, manufacturing traceability, cartonization, inventory, verification, and batch printing platform for **Hope Design Group Ltd**.
 
-## What is implemented
+## Platform
 
-- Dockerized **Odoo 17 + PostgreSQL 15** deployment.
-- Custom Odoo addon: `hope_security_docs`.
-- Security document workflow with 8 approval stages.
-- Serial range management and audit events.
-- Role groups for Security Officer and Security Manager.
-- Menus, list/form views, actions, and access controls.
+- **Frontend:** Next.js 15+, React 19, TypeScript, Tailwind CSS, TanStack Query-ready architecture.
+- **Backend:** Supabase PostgreSQL, Auth, RLS, Edge Functions, Storage, Realtime.
+- **Deployment:** Vercel, Supabase migrations, GitHub Actions CI/CD.
+- **Printing:** Local Windows-oriented print agent architecture for Niimbot B21, B3S, B18, and future plugin models.
+- **Security:** Tenant-aware schema, RLS policies, immutable audit logs, signed/encrypted QR payload design, least-privilege RBAC.
 
-## Repository Structure
+## Key modules
 
-- `docker-compose.yml` — app and database services
-- `config/odoo.conf` — Odoo runtime configuration
-- `addons/hope_security_docs/` — custom module
-- `scripts/init.sh` — startup helper script
-- `HOPE_DESIGN_ODOO17_ENTERPRISE_IMPLEMENTATION.md` — full enterprise blueprint
+- Enterprise dashboard with production, printing, inventory, and counterfeit intelligence cards.
+- Production batch management with status lifecycle from Draft to Archived.
+- Secure QR payload generation without exposing database IDs or sequential references.
+- Cartonization workflow enforcing five compatible reams per carton.
+- Public product verification portal.
+- Normalized Supabase schema for companies, factories, warehouses, products, batches, QR codes, reams, cartons, printers, print jobs, verification logs, fraud alerts, and audit logs.
+- Supabase Edge Functions for QR verification, QR generation, and print job exchange.
+- Documentation for deployment, users, administrators, backup/recovery, and OpenAPI.
 
-## Quick Start
+## Development
 
-1. Start the platform:
-   ```bash
-   ./scripts/init.sh
-   ```
-2. Open Odoo: `http://localhost:8069`
-3. Create a new database.
-4. Activate developer mode.
-5. Apps → Update Apps List.
-6. Install module **HOPE Security Documents** (`hope_security_docs`).
+```bash
+npm install
+npm run dev
+```
 
-## Demo Flow
+## Validation
 
-1. Go to **Security Documents → Security Jobs**.
-2. Create a Security Job with customer, product, quantity.
-3. Add serial ranges.
-4. Progress with **Start** then **Approve Stage** through each required stage.
-5. Review immutable audit entries in the Audit Log tab.
-6. Mark final dispatch with **Dispatch**.
+```bash
+npm run typecheck
+npm test
+npm run build
+```
 
-## Credentials (default container env)
-
-- PostgreSQL user: `odoo`
-- PostgreSQL password: `odoo`
-- Odoo master password: `admin`
-
-> For production, replace all defaults, enforce TLS + MFA, and add backup/monitoring.
+> The legacy Odoo proof-of-concept remains under `addons/` for reference, but Hope SecureTrack is implemented as a Supabase + Vercel cloud application.

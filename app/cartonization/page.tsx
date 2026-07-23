@@ -1,0 +1,2 @@
+import { AppShell } from '@/components/AppShell';
+export default function Page(){return <AppShell><div className="card"><h3 className="text-xl font-semibold">Cartonization station</h3><p className="mt-2">Scan exactly five compatible, unpacked, non-defective ream QR codes to create a carton and print its carton label.</p><div className="mt-6 grid grid-cols-5 gap-3">{[1,2,3,4,5].map(i=><div className="rounded-xl border border-dashed p-8 text-center text-slate-500" key={i}>Scan {i}</div>)}</div><button className="btn mt-6">Validate and create carton</button></div></AppShell>}
