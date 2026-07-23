@@ -1,0 +1,4 @@
+export type Role = 'super_admin'|'managing_director'|'operations_manager'|'production_manager'|'production_supervisor'|'production_operator'|'quality_assurance'|'warehouse_manager'|'warehouse_clerk'|'sales_manager'|'sales_executive'|'distributor'|'retailer'|'customer_service'|'auditor'|'read_only';
+export type Permission = 'production.create'|'production.approve'|'qr.generate'|'print.batch'|'print.reprint'|'carton.create'|'inventory.move'|'reports.export'|'admin.users'|'audit.read';
+export type BatchStatus='Draft'|'In Progress'|'QC Pending'|'Approved'|'Rejected'|'Packed'|'Completed'|'Archived';
+export interface ProductionBatch{batchNumber:string;product:string;productCode:string;category:string;paperSize:string;gsm:number;color:string;machine:string;line:string;shift:string;operator:string;supervisor:string;quantity:number;manufacturingDate:string;qcStatus:string;status:BatchStatus;}

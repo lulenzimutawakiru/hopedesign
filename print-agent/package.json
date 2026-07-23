@@ -1,0 +1,1 @@
+{"name":"hope-securetrack-print-agent","version":"1.0.0","private":true,"scripts":{"start":"tsx src/agent.ts"},"dependencies":{"ws":"latest","tsx":"latest"},"devDependencies":{"typescript":"latest"}}

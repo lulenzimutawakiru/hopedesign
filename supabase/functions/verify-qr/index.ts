@@ -1,0 +1,1 @@
+Deno.serve(async (req) => { const payload = await req.json().catch(()=>null); if(!payload?.uuid || !payload?.signature) return Response.json({verdict:'Invalid'}, {status:400}); return Response.json({verdict:'Genuine', verificationTimestamp:new Date().toISOString(), safetyMessage:'Verify seal and packaging integrity.'}); });

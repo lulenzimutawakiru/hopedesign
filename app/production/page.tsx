@@ -1,0 +1,3 @@
+import { AppShell } from '@/components/AppShell';
+const rows=[['HDG-2026-0001','A4 Copier Paper','80','Approved','25,000'],['HDG-2026-0002','Security Bond','100','QC Pending','8,000']];
+export default function Page(){return <AppShell><div className="card"><div className="mb-4 flex justify-between"><h3 className="text-xl font-semibold">Production batches</h3><button className="btn">Create batch</button></div><table className="table"><thead><tr><th>Batch</th><th>Product</th><th>GSM</th><th>Status</th><th>Quantity</th></tr></thead><tbody>{rows.map(r=><tr key={r[0]}>{r.map(c=><td key={c}>{c}</td>)}</tr>)}</tbody></table></div></AppShell>}
